@@ -2,6 +2,7 @@
 #include "Text/Support/TextHelper.hpp"
 #include "Text/Rendering/TextBox.hpp"
 #include "Fonts/MyFonts/Serif24.h"
+#include "Fonts/MyFonts/HebrewSerif24.h"
 #include "Fonts/MyFonts/DavidLibre20.h"
 #include "Fonts/MyFonts/DavidLibre22.h"
 #include "Fonts/MyFonts/DavidLibre23.h"
@@ -18,8 +19,8 @@
 #include <algorithm>
 
 static constexpr char TAG[] = "Book";
-// Choose DavidLibre20, DavidLibre22, DavidLibre23, or DavidLibre24.
-static constexpr const GFXfont* HEBREW_BOOK_FONT = &DavidLibre23;
+// Choose HebrewSerif24, DavidLibre20, DavidLibre22, DavidLibre23, or DavidLibre24.
+static constexpr const GFXfont* HEBREW_BOOK_FONT = &HebrewSerif24;
 static const Chapter BASE_CHAPTER{{}, {}, "", 0};
 
 static constexpr Vector2 TEXT_POSITION{0, 21};
