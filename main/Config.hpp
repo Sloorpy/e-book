@@ -9,7 +9,8 @@ namespace Config {
         constexpr uint16_t HEIGHT = 400;
         constexpr uint16_t BITMAP_WIDTH = 160;
         constexpr uint16_t BITMAP_HEIGHT = 210;
-        constexpr size_t INITIAL_PAGE_WINDOW_SIZE = 2048;
+        // Most 300 x 400 pages use around 450 glyphs. Book doubles this window if needed.
+        constexpr size_t INITIAL_PAGE_WINDOW_SIZE = 640;
     }
    
 

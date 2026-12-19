@@ -25,6 +25,7 @@ public:
     void next_page();
     void prev_page();
     void curr_page();
+    void save_progress();
     void reset_book();
 
 public:
@@ -33,7 +34,6 @@ public:
 
 private:
     void render_current_view();
-    void render_and_save();
 
 private:
     void display_title();

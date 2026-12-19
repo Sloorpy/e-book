@@ -14,6 +14,7 @@ public:
     virtual void on_hold() override;   
     
 private:
+    void refresh_and_save();
     std::unique_ptr<Book> create_book(const std::string_view& book_name);
 
 private:
