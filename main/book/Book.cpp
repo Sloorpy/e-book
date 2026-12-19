@@ -228,24 +228,21 @@ void Book::prev_page()
 {
     switch (_view_state) {
         case BookViewState::BOOK_TITLE:
-            render_current_view();
             break;
 
         case BookViewState::CHAPTER_TITLE:
             prev_chapter_last_page();
-            render_current_view();
             break;
 
         case BookViewState::FINISHED:
             load_all_pages();
-            render_current_view();
             break;
 
         case BookViewState::PAGE:
             _view_state = handle_prev_chapter();
-            render_current_view();
             break;
     }
+    render_current_view();
 }
 
 void Book::curr_page()
