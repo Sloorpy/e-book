@@ -1,8 +1,4 @@
 #include "BookState.hpp"
-#include "Text/Rendering/TextBox.hpp"
-#include "Fonts/MyFonts/hebEng5x7avia.h"
-
-#include <esp_timer.h>
 
 BookState::BookState(const std::string_view& book_name, std::unique_ptr<IState> prev_state) :
     IState(prev_state->get_display()),
@@ -24,16 +20,30 @@ void BookState::main()
 
 void BookState::on_click()
 {
+    if (!_book->has_next_page()) return;
     _display->fill_screen(Color::WHITE);
     _book->next_page();
-    _display->full_partial_update();
+    refresh_and_save();
 }
 
 void BookState::on_double_click()
 {
+    if (!_book->has_prev_page()) return;
     _display->fill_screen(Color::WHITE);
     _book->prev_page();
-    _display->full_partial_update();
+    refresh_and_save();
+}
+
+void BookState::refresh_and_save()
+{
+    _display->begin_page_refresh();
+    try {
+        _book->save_progress();
+    } catch (...) {
+        _display->finish_refresh();
+        throw;
+    }
+    _display->finish_refresh();
 }
 
 void BookState::on_hold()

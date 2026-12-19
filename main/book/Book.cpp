@@ -88,9 +88,8 @@ void Book::render_current_view()
     }
 }
 
-void Book::render_and_save()
+void Book::save_progress()
 {
-    render_current_view();
     _page_manager.save_state(current_state());
 }
 
@@ -207,7 +206,7 @@ void Book::next_page()
     switch (_view_state) {
         case BookViewState::BOOK_TITLE:
             first_chapter_title();
-            render_and_save();
+            render_current_view();
             break;
 
         case BookViewState::FINISHED:
@@ -220,7 +219,7 @@ void Book::next_page()
 
         case BookViewState::PAGE:
             _view_state = handle_next_chapter();
-            render_and_save();
+            render_current_view();
             break;
     }
 }
@@ -229,29 +228,27 @@ void Book::prev_page()
 {
     switch (_view_state) {
         case BookViewState::BOOK_TITLE:
-            render_current_view();
             break;
 
         case BookViewState::CHAPTER_TITLE:
             prev_chapter_last_page();
-            render_and_save();
             break;
 
         case BookViewState::FINISHED:
             load_all_pages();
-            render_and_save();
             break;
 
         case BookViewState::PAGE:
             _view_state = handle_prev_chapter();
-            render_and_save();
             break;
     }
+    render_current_view();
 }
 
 void Book::curr_page()
 {
-    render_and_save();
+    render_current_view();
+    save_progress();
 }
 
 void Book::display_chapter_title()
@@ -322,7 +319,7 @@ bool Book::has_prev_page() const
     }
 
     if (_view_state == BookViewState::CHAPTER_TITLE) {
-        return _current_chapter.num > 1;
+        return true;
     }
 
     return !_current_chapter.page_indicies.empty();
