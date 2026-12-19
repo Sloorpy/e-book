@@ -12,13 +12,14 @@ SPI::SPI(const spi_host_device_t host,
     _miso(miso),
     _clk(clk)
 {
+    static constexpr size_t MAX_TRANSFER_BYTES = 4096;
     spi_bus_config_t buscfg = {
         .mosi_io_num = static_cast<uint8_t>(_mosi),
         .miso_io_num = static_cast<uint8_t>(_miso),
         .sclk_io_num = static_cast<uint8_t>(_clk),
         .quadwp_io_num = -1,
         .quadhd_io_num = -1,
-        .max_transfer_sz = 4096 
+        .max_transfer_sz = MAX_TRANSFER_BYTES
     };
     
     esp_err_t ret = spi_bus_initialize(_host, &buscfg, SPI_DMA_CH_AUTO);
