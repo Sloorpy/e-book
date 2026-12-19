@@ -42,6 +42,8 @@ class Display final : public GFXcanvas1
 public:
     explicit Display(std::shared_ptr<SPI> spi, Color screen_mode = Color::WHITE);
     ~Display() override;
+    Display(const Display&) = delete;
+    Display& operator=(const Display&) = delete;
 
     void update();
     void full_partial_update();
@@ -62,7 +64,7 @@ private:
     // Both SSD1683 sequences load temperature and the factory waveform, then shut down analog and clock.
     enum class UpdateSequence : uint8_t { CleanFull = 0xF7, Partial = 0xFF };
     // Good Display GDEY042T81, https://www.good-display.com/product/386.html
-    static constexpr uint8_t MAX_PARTIAL_REFRESHES = 5;
+    static constexpr uint8_t MAX_PARTIAL_REFRESHES = 20;
 
     spi_device_handle_t initialize_hardware();
     void reset();

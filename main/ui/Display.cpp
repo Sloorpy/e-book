@@ -244,12 +244,16 @@ void Display::begin_region(uint16_t x, uint16_t y, uint16_t w, uint16_t h, bool 
         const uint16_t y_end = y + h - 1;
         if (full) {
             // Bypass the previous RAM. Seed both banks for the next differential update.
-            set_ram_mode(_mode == Color::WHITE ? 0x40 : 0x48);
+            static constexpr uint8_t BYPASS_PREVIOUS = 0x40;
+            static constexpr uint8_t BYPASS_PREVIOUS_INVERT_CURRENT = 0x48;
+            set_ram_mode(_mode == Color::WHITE ? BYPASS_PREVIOUS : BYPASS_PREVIOUS_INVERT_CURRENT);
             write_both_ram_banks(0, 0, _WIDTH - 1, _HEIGHT - 1);
         } else {
             write_ram_region(DisplayCommand::RAM_WRITE, x, y, x_end, y_end);
             // Compare both banks with the same polarity, including in dark mode.
-            set_ram_mode(_mode == Color::WHITE ? 0x00 : 0x88);
+            static constexpr uint8_t NORMAL_BANKS = 0x00;
+            static constexpr uint8_t INVERT_BOTH_BANKS = 0x88;
+            set_ram_mode(_mode == Color::WHITE ? NORMAL_BANKS : INVERT_BOTH_BANKS);
         }
 
         activate(full ? UpdateSequence::CleanFull : UpdateSequence::Partial);
@@ -306,7 +310,10 @@ void Display::write_ram_region(DisplayCommand command, uint16_t x_start, uint16_
 
     // Narrow windows skip bytes between rows. Pack only their enclosing framebuffer bytes.
     static constexpr size_t PACKED_BUFFER_BYTES = 256;
-    alignas(uint32_t) uint8_t packed[PACKED_BUFFER_BYTES];
+    if (bytes_per_row > PACKED_BUFFER_BYTES) {
+        throw std::logic_error("Display transfer buffer cannot fit one row");
+    }
+    uint8_t packed[PACKED_BUFFER_BYTES];
     const size_t rows_per_transfer = sizeof(packed) / bytes_per_row;
     for (size_t row = 0; row < rows; row += rows_per_transfer) {
         const size_t count = std::min(rows - row, rows_per_transfer);
