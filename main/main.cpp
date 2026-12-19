@@ -16,7 +16,7 @@
 #include <memory>
 
 static constexpr std::string_view MAIN_TAG = "Main";
-static constexpr std::string_view BOOK_NAME = "the_stranger";
+static constexpr std::string_view BOOK_NAME = "percy_4_heb";
 static constexpr gpio_num_t LIGHT_PIN = GPIO_NUM_22;
 static constexpr gpio_num_t RIGHT = GPIO_NUM_25;
 static constexpr gpio_num_t LEFT = GPIO_NUM_26;
@@ -63,6 +63,7 @@ extern "C" void app_main(void)
         left_button.init();
         middle_button.init();
 
+        toggle_light();
         static const char* TAG = "Button";
 
         while (true) {
@@ -73,7 +74,9 @@ extern "C" void app_main(void)
             const Button::Event middle_event = middle_button.get_state();
             if (middle_event == Button::Event::Click) {
                     ESP_LOGI(TAG, "Middle click");
+                    toggle_light();
                     current_state->on_hold();
+                    toggle_light();
             }
 
             else if (middle_event == Button::Event::LongPress) {
@@ -82,13 +85,17 @@ extern "C" void app_main(void)
             }
 
             else if (right_button.get_state() == Button::Event::Click) {
+                    toggle_light();
                     ESP_LOGI(TAG, "Right click");
                     current_state->on_click();
+                    toggle_light();
             }
 
             else if (left_button.get_state() == Button::Event::Click) {
                     ESP_LOGI(TAG, "Left click");
+                    toggle_light();
                     current_state->on_double_click();
+                    toggle_light();
             }
 
             vTaskDelay(pdMS_TO_TICKS(10));
